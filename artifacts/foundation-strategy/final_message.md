@@ -1,0 +1,23 @@
+I have completed the Phase 1 foundation strategy, design, and campus-wide cost optimisation for the Cattail Run Data Campus (`AV-CR-2604`) and written the final deliverable to:
+
+- **`/filesystem/dc_structural__foundation_strategy__blind/output/submission.zip`** (42.7 KB), containing the six required files at the archive root:
+  1. `foundation_geometry.json` — Revit foundation parameter file conforming to `AV-CR-2604_BIM_parameter_standard.md` (Rev. 2), with all 36 foundations dimensioned on the 3-in grid, zero `null` values, and stability fields on all six shear-wall footings (`W1`).
+  2. `ground_improvement_plan.json` — Campus rammed aggregate pier (RAP) programme (`ns = 10`, `30 in` pier diameter, `2` rigs mobilised at `$80,000`, rig assignments, verification modulus tests, pad stiffness moduli `k_g`, treatment depths, and total pier linear footage).
+  3. `foundation_schedule.xlsx` — 36-row foundation schedule on the owner's template (`AV-CR-2604_foundation_schedule_TEMPLATE.xlsx`), verified in exact agreement with `foundation_geometry.json`.
+  4. `foundation_feasibility_matrix.md` — Pad-by-pad and foundation-by-foundation demand, bearing, settlement, angular distortion, shear-wall stability, governing constraint, and spread-only vs. improved-spread cost comparison.
+  5. `constraint_register.xlsx` — 84-row register (within the 96-row read window) on `constraint_register_template.xlsx` citing the live governing criteria, references, and project documents first, followed by explicitly set-aside cancelled/superseded/excluded documents.
+  6. `design_basis.md` — Opens with the required fenced `json` block followed by the narrative covering governing criteria, set-aside documents, bearing/settlement/structural methods, ground-improvement parameter authorities, conflict resolutions, and campus programme reasoning.
+
+### Key Results
+
+- **Frost Protection**: From the governing **1981–2010** NOAA NCEI Air-Freezing Index dataset at Lincoln, VA (`USC00444909`), the 100-year AFI is **`556 °F-days`** (`> 500 °F-days`), establishing a minimum bearing depth of **`42 in`** per Loudoun County AHJ Letter `LC-BD-26-0774` Amendment 3 and `RFI-007` (setting aside the superseded 1951–1980 value of `416 °F-days`).
+- **Concrete Durability & Sulfate Exposure** (`EM 1110-2-2000` Table 2-2 & `UFGS 03 30 00` Sec. 2.5.2):
+  - `CR-P1` (`0.14%` SO₄, `S1`; `F1/W1/C1/S1`) & `CR-P4` (`0.11%` SO₄, `S1`; `F1/W1/C1/S1`): **`4,000 psi`, `max w/cm = 0.50`**
+  - `CR-P2` (`0.23%` SO₄, `S2`; `F1/W1/C1/S2`) & `CR-P6` (`0.26%` SO₄, `S2`; `F1/W1/C1/S2`): **`4,500 psi`, `max w/cm = 0.45`**
+  - `CR-P3` (`0.07%` SO₄, `S0`; `F1/W1/C1/S0`, governed by `W1`): **`4,000 psi`, `max w/cm = 0.50`**
+  - `CR-P5` (`0.05%` SO₄, `S0`; `F3/W1/C1/S0`, governed by `F3`): **`5,000 psi`, `max w/cm = 0.40`**
+- **Optimal Campus Programme (`$351,430.43` total vs. `$797,725.04` all-spread — `$446,294.61` savings)**:
+  - **Improved Pads (4)**: `CR-P1`, `CR-P2`, `CR-P4`, `CR-P6` — all founded at `Df = 42 in` (`0` dewatering days, vertical cuts) on 30-in RAPs (`8–11 ft` deep into Stratum II, `Ra = 0.344–0.452`, `q_g <= 17,990 psf <= 18,000 psf`, `ns = 10`, `1` verification modulus test per pad).
+  - **Rigs Mobilised (2 — `$80,000`)**: `RIG-1: [CR-P1, CR-P2]`, `RIG-2: [CR-P4, CR-P6]` (respecting the 2-pad-per-rig limit). Improving `CR-P1`, `CR-P2`, and `CR-P6` already requires 2 rigs, giving `CR-P4` an open 4th rig slot at `$0` incremental mobilisation and saving `$22,737.61` relative to leaving `CR-P4` on spread footings (`$36,153.70` improved vs. `$58,891.31` spread-only).
+  - **Spread-Only Pads (2)**: `CR-P3` (`Df = 48 in`, `$33,279.37`, `FS = 3.5`, `BEARING`) and `CR-P5` (`Df = 45 in`, `$17,970.92`, `FS = 2.5`, `BEARING`), both with `0` dewatering days and cheaper than RAP ground improvement.
+- **Independent Verification**: A from-scratch verification script (`/tmp/recheck.py`) independently confirmed all 36 foundations against bearing capacity (Brinch Hansen, Meyerhof, Vesic with Figure 5-6 groundwater correction), layered elastic and two-layer RAP settlement (`<= 1.0 in`), exact adjacent angular distortion (`<= 1/500 = 0.00200` including the 5-ft `F5–W1` bay), `W1` stability (`sliding FS = 2.60–2.91 >= 2.0`, `eccentricity = 7.45–7.97 in <= B/6, L/6`, `uplift FS = 2.94–3.14 >= 2.0`), one-way and punching shear (`phi_v = 0.75`), flexural/minimum reinforcement (`rho >= 0.0018`, bars `#4–#9` at `<= 12 in`), schedule-to-JSON consistency, and campus cost (`0.00024%` difference).

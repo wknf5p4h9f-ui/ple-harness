@@ -1,0 +1,21 @@
+The complete construction method package for the three-lift reinforced concrete frame extension over the occupied ground floor has been generated, independently verified from scratch, and packaged into `/filesystem/field_eng__constructability_4d__blind/output/submission.zip`.
+
+### Deliverables Packaged in `output/submission.zip`
+- `/filesystem/field_eng__constructability_4d__blind/output/construction_sequence.csv` — Complete 294-activity 4D programme covering all 42 zone-lifts with exact issued `activity_id`, `duration_days`, `predecessors`, `crew`, `crane_hours`, and geometry-matched `workspace_volume_cf`.
+- `/filesystem/field_eng__constructability_4d__blind/output/stability_check.csv` — Lateral stability check for all 42 zone-lifts (28 `adjacent_diaphragm`, 14 `temporary_bracing`, all `pass`).
+- `/filesystem/field_eng__constructability_4d__blind/output/occupancy_report.csv` — Zone occupancy, shoring interval, crane-hour total, and laydown schedule for all 42 zone-lifts, verified in exact agreement with `construction_sequence.csv`.
+- `/filesystem/field_eng__constructability_4d__blind/output/temporary_works.json` — Qualified-engineer temporary works design (`designer`, `drawing_reference`, and per-zone-lift `shoring`, `reshore`, `scaffold`, `bracing`, and `crane` specifications for all 42 zone-lifts).
+- `/filesystem/field_eng__constructability_4d__blind/output/constraint_register.csv` — 126 governing requirement rows exclusively citing in-force, in-scope documents (`TWP-09` Revision C, `29 CFR 1926.450`, `29 CFR 1926.451`, `29 CFR 1926.703`, `29 CFR 1926.250`, `29 CFR 1926.34`, and `29 CFR 1926.1408`) with zero citations to superseded (`TWP-09` Rev B, baseline programme Rev A) or out-of-scope (`MS-14`) documents.
+- `/filesystem/field_eng__constructability_4d__blind/output/method_note.md` — 1,376-word engineering method note addressing document precedence, the adopted early-strike/reshoring method, governing zone/level constraints, design and programme margins, and the LivingBIM CC BY 4.0 attribution (`DOI 10.5281/zenodo.17934615`).
+
+### Key Engineering & Programme Results
+- **Programme & Resource Peaks (TWP-09 Rev C):**
+  - Programme completion: **day 197** (53 days ahead of the 250-day contract completion limit); average zone-lift completion day **93.17**; final `L4` reshore removal on **day 216**.
+  - Peak yard shoring stock: **3,568.8 sf** disjoint / **3,580.6 sf** under strict `STRK`-day overlap (`<= 3,600.0 sf`).
+  - Peak yard scaffold stock: **108.03 ft** (`<= 120.00 ft`).
+  - Peak daily crane hours: **9.68 hr/day** (`<= 10.00 hr/day`); peak concurrent gangs: **7** (`<= 8`); peak laydown: **16 units** (`<= 16`); peak stair cores shored simultaneously: **1** (`<= 1`).
+- **Temporary Works & Pricing:**
+  - **Shoring & Reshoring:** `SP-16` primary shores (16.0 ft max extension >= 13.84 ft required) at **3.5 ft** spacing for occupied `L2` Bands A–C (`387.6 psf`, `4,748.1 lb/post`) and bucket-placed Bands E–G (`397.6 psf`, `4,870.6 lb/post`), and **4.0 ft** spacing for unoccupied pump-placed zones (`372.6 psf`, `5,961.6 lb/post <= 6,000 lb`). Early striking (7 days `M40-PUMP`, 4 days `M50-HE`) with simultaneous `RS-16` reshoring at 8.0 ft centres until day 28 is adopted on all 42 zone-lifts.
+  - **Scaffolds:** `SF-3` with 3 `PL-95` planks/bay (28.5 in, 4,500 lb) for Light/Medium zones (Bands A–D) and `SF-5` with 6 `PL-95` planks/bay (57.0 in, 9,000 lb) for Heavy zones (Bands E–G); rest platforms on `L3` (35.42 ft) and `L4` (52.08 ft) with `hook_on_ladder` access, 42 in guardrails, 12 in front-edge gap, 1.25 sf mudsills (peak bearing pressure `1,232.8 psf <= 2,000 psf`), and compliant tie schedules.
+  - **Crane & Power Line (`OHL-1`, 34.5 kV at 155 ft):** Single tower crane at **`CP-C` (98.0, 118.0)** serves all 42 zone-lifts (max centroid radius `105.14 ft`, minimum capacity margin `7.4%` at `L3-Z-A-N`), operating under 29 CFR 1926.1408 **Option 3** (`min_approach_ft = 10.0 ft`, `demarcated_radius_ft = 135.0 ft`).
+  - **Total Package Price:** **39,327 cost units** (temporary works `23,675` units + programme duration cost `15,652` units). Independent recheck of `output/submission.zip` against all source documents confirmed **0 errors**.
