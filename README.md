@@ -10,7 +10,7 @@ An agent harness for Physical-Engineering's Last Exam (PLE), paired with Gemini 
   - Clash check: IFC geometry against the modelled building, reporting hard clashes.
   - MEP router: grid A* routing of services with the required clearances.
 - **Finish gate.** When the agent says it is done, the relevant checks run; a failure goes back to the agent as a message instead of ending the task.
-- **Input-feature triggers.** Task-specific notes (such as the router note) fire on features of the inputs, not on words in the brief.
+- **Task-specific notes.** The MEP router note and the clash gate are switched on by words in the brief (route, clash, IFC, drawings).
 
 ## Files
 
